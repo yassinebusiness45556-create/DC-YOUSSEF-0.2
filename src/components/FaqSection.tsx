@@ -21,21 +21,21 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'إجابات على استفساراتكم' : isEn ? 'Frequently Asked Questions' : 'Questions Fréquentes'}
+            {isAr ? 'إجابات على استفساراتكم' : isEn ? 'Frequently Asked Questions' : 'Questions fréquentes'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
               ? 'الأسئلة الأكثر شيوعاً حول علاجات الأسنان'
               : isEn
               ? 'Answers to Common Patient Inquiries'
-              : 'Tout Ce Que Vous Devez Savoir'}
+              : 'Tout ce que vous devez savoir'}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
             {isAr
               ? 'نحرص على تزويدكم بكافة المعلومات الطبية الواضحة قبل وأثناء علاجكم في مركز ابتسامة الأفق.'
               : isEn
               ? 'Clear medical answers regarding teeth whitening, veneers, appointments, and insurance coverage.'
-              : 'Retrouvez les réponses aux interrogations courantes de nos patients avant leur visite.'}
+              : 'Retrouvez les réponses aux questions les plus fréquentes de nos patients avant leur visite.'}
           </p>
         </div>
 

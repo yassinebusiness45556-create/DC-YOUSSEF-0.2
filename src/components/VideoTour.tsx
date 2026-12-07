@@ -42,14 +42,14 @@ export const VideoTour: React.FC<VideoTourProps> = ({ lang }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <p className="text-xs font-bold text-cyan-300 tracking-wide mb-2">
-            {isAr ? 'فيديو حقيقي من العيادة' : isEn ? 'Real Clinic Video Tour' : 'Vidéo Réelle du Cabinet'}
+            {isAr ? 'فيديو حقيقي من العيادة' : isEn ? 'Real Clinic Video Tour' : 'Vidéo réelle du cabinet'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight text-balance">
             {isAr
               ? 'شاهد جلسة تبييض الأسنان داخل مركزنا'
               : isEn
               ? 'Experience a Live Teeth Whitening Session at Our Clinic'
-              : 'Découvrez une Séance d’Éclaircissement en Direct'}
+              : 'Découvrez une séance d’éclaircissement en direct'}
           </h2>
           <p className="mt-3 text-teal-100/90 text-sm sm:text-base max-w-2xl mx-auto">
             {isAr
@@ -127,14 +127,14 @@ export const VideoTour: React.FC<VideoTourProps> = ({ lang }) => {
               <Sparkles className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  {isAr ? 'تبييض احترافي فعال' : isEn ? 'Effective Medical Whitening' : 'Éclaircissement Efficace'}
+                  {isAr ? 'تبييض احترافي فعال' : isEn ? 'Effective Medical Whitening' : 'Éclaircissement efficace'}
                 </h3>
                 <p className="text-xs text-teal-100/85 mt-1 leading-relaxed">
                   {isAr
                     ? 'تفتيح ناصع بفضل جل التبييض الطبي المركز وحماية المينا'
                     : isEn
                     ? 'Professional clinical formula that safely brightens your teeth'
-                    : 'Formule médicale professionnelle pour un éclat maximal.'}
+                    : 'Formule médicale professionnelle pour un éclat optimal.'}
                 </p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export const VideoTour: React.FC<VideoTourProps> = ({ lang }) => {
               <ShieldCheck className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  {isAr ? 'حماية فائقة للثة والمينا' : isEn ? 'Enamel & Gum Protection' : 'Protection de l’Émail'}
+                  {isAr ? 'حماية فائقة للثة والمينا' : isEn ? 'Enamel & Gum Protection' : 'Protection de l’émail'}
                 </h3>
                 <p className="text-xs text-teal-100/85 mt-1 leading-relaxed">
                   {isAr
@@ -159,7 +159,7 @@ export const VideoTour: React.FC<VideoTourProps> = ({ lang }) => {
               <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5" />
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  {isAr ? 'بيئة مريحة وإطلالة مراكشية' : isEn ? 'Serene Clinic Atmosphere' : 'Cadre Paisible'}
+                  {isAr ? 'بيئة مريحة وإطلالة مراكشية' : isEn ? 'Serene Clinic Atmosphere' : 'Cadre paisible'}
                 </h3>
                 <p className="text-xs text-teal-100/85 mt-1 leading-relaxed">
                   {isAr

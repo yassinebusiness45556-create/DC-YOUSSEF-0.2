@@ -15,31 +15,31 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
     {
       icon: Heart,
       titleAr: 'رعاية إنسانية تركز على راحة المريض',
-      titleFr: 'Soins Humains & Bienveillants',
+      titleFr: 'Soins humains et bienveillants',
       titleEn: 'Gentle, Patient-Centered Care',
       descAr:
         'نخصص وقتاً كافياً لكل مريض مع بروتوكولات تخدير موضعي ملائمة لتوفير أقصى درجات الراحة والهدوء طوال الجلسة.',
       descFr:
-        'Nous mettons tout en œuvre pour lever l’anxiété dentaire grâce à des anesthésies douces et une écoute bienveillante.',
+        'Nous mettons tout en œuvre pour apaiser l’anxiété dentaire grâce à des anesthésies douces et une écoute bienveillante.',
       descEn:
         'We alleviate dental anxiety with patient listening, gentle local anesthesia techniques, and unhurried compassionate care.',
     },
     {
       icon: Sparkles,
       titleAr: 'تجميل دقيق بمظهر طبيعي',
-      titleFr: 'Esthétique Précise & Naturelle',
+      titleFr: 'Esthétique précise et naturelle',
       titleEn: 'Natural & Flawless Aesthetic Finish',
       descAr:
         'نحرص في مركز ابتسامة الأفق على منحكم ابتسامة متناسقة مع ملامح الوجه وبألوان تضاهي بياض ولمعان الأسنان الطبيعية.',
       descFr:
-        'Des facettes et éclaircissements conçus sur-mesure pour sublimer votre visage tout en conservant une allure naturelle.',
+        'Des facettes et éclaircissements conçus sur mesure pour sublimer votre visage tout en conservant une allure naturelle.',
       descEn:
         'Custom-designed veneers and whitening crafted to enhance facial balance with bright yet completely natural translucency.',
     },
     {
       icon: ShieldCheck,
       titleAr: 'أعلى معايير التعقيم والسلامة',
-      titleFr: 'Stérilisation Médicale Rigoureuse',
+      titleFr: 'Stérilisation médicale rigoureuse',
       titleEn: 'Strict Hospital-Grade Sterilization',
       descAr:
         'نتبع بروتوكولات تعقيم صارمة لجميع الأدوات والأجهزة مع استخدام مستلزمات أحادية الاستعمال لضمان سلامتكم الكاملة.',
@@ -51,12 +51,12 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
     {
       icon: Award,
       titleAr: 'تجهيزات وتقنيات طبية متطورة',
-      titleFr: 'Technologies & Équipements de Pointe',
+      titleFr: 'Technologies et équipements de pointe',
       titleEn: 'Advanced Clinical Technology',
       descAr:
         'نعتمد على أحدث أجهزة التصوير الرقمي والمعدات الطبية المعتمدة لضمان دقة التشخيص وراحة المريض خلال العلاج.',
       descFr:
-        'Équipements de pointe, imagerie radio numérique haute définition et matériel dentaire de dernière génération.',
+        'Équipements de pointe, imagerie radiologique numérique haute définition et matériel dentaire de dernière génération.',
       descEn:
         'State-of-the-art ergonomic dental chairs, digital diagnostic radiology, and clinically certified modern dental equipment.',
     },
@@ -87,7 +87,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
               ? 'خبرة طبية متميزة في علاج وتجميل الأسنان تجمع بين الدقة العلمية والشغف بابتسامة مشرقة وصحية.'
               : isEn
               ? 'Distinguished expertise in restorative and aesthetic dentistry, combining clinical precision with passion for healthy smiles.'
-              : 'Une pratique dentaire moderne alliant rigueur médicale, technologies avancées et passion du sourire éclatant.'}
+              : 'Une pratique dentaire moderne alliant rigueur médicale, technologies avancées et quête d’un sourire éclatant.'}
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
                     ? 'عناية فائقة وتركيز كامل مع كل حالة'
                     : isEn
                     ? 'Meticulous intervention with top-tier equipment'
-                    : 'Intervention minutieuse avec équipement de pointe'}
+                    : 'Intervention minutieuse avec un équipement de pointe'}
                 </p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
                   {isAr ? 'المحاميد - مراكش' : 'Mhamid - Marrakech'}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  {isAr ? 'حدائق الأبرار، عمارة 1' : 'Jardins Al Abrar, Imm 1'}
+                  {isAr ? 'حدائق الأبرار، عمارة 1' : 'Jardins Al Abrar, Imm. 1'}
                 </p>
               </div>
 
@@ -148,10 +148,10 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
                   </span>
                 </div>
                 <p className="text-sm font-bold text-slate-900">
-                  {isAr ? 'الإثنين - السبت' : isEn ? 'Mon - Sat' : 'Du Lundi au Samedi'}
+                  {isAr ? 'الإثنين - السبت' : isEn ? 'Mon - Sat' : 'Du lundi au samedi'}
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  {isAr ? 'حجز مسبق واستعجالات' : isEn ? 'By appointment & emergency' : 'Sur rendez-vous & urgences'}
+                  {isAr ? 'حجز مسبق واستعجالات' : isEn ? 'By appointment & emergency' : 'Sur rendez-vous et urgences'}
                 </p>
               </div>
             </div>
@@ -172,7 +172,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
                   ? 'في مركز ابتسامة الأفق (Horizon Smile) بمراكش، نؤمن بأن طب الأسنان هو فن إعادة رسم الثقة بالذات. يحرص الدكتور يوسف أيت أوزدي على دراسة كل حالة على حدة، ومناقشة كافة الخيارات المتاحة بشفافية تامة لتحديد العلاج الأنسب لاحتياجاتكم.'
                   : isEn
                   ? 'At Horizon Smile in Marrakech, Dr. Youssef Ait Ouzdi personally analyzes each case, discussing all viable options with complete transparency to formulate the best individualized treatment plan.'
-                  : 'Au centre dentaire Horizon Smile à Marrakech, chaque patient bénéficie d’une approche sur-mesure. Le Dr. Youssef Ait Ouzdi explique chaque étape avec pédagogie et transparence afin de proposer la solution la plus adaptée.'}
+                  : 'Au centre dentaire Horizon Smile à Marrakech, chaque patient bénéficie d’une approche sur mesure. Le Dr. Youssef Ait Ouzdi explique chaque étape avec pédagogie et transparence afin de proposer la solution la plus adaptée.'}
               </p>
             </div>
 

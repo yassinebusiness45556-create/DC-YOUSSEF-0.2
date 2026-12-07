@@ -57,14 +57,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'الخدمات الطبية والتجميلية' : isEn ? 'Our Treatments & Specialities' : 'Nos Soins & Spécialités'}
+            {isAr ? 'الخدمات الطبية والتجميلية' : isEn ? 'Our Treatments & Specialities' : 'Nos soins et spécialités'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
               ? 'رعاية متكاملة لصحة الفم والأسنان'
               : isEn
               ? 'Modern, Aesthetic & Comprehensive Dental Care'
-              : 'Traitements Dentaires Modernes & Esthétiques'}
+              : 'Traitements dentaires modernes et esthétiques'}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
             {isAr
@@ -94,7 +94,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
 
                   {service.featured && (
                     <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 px-2.5 py-1 rounded-md">
-                      {isAr ? 'خدمة مميزة' : isEn ? 'Featured' : 'Soin Phare'}
+                      {isAr ? 'خدمة مميزة' : isEn ? 'Featured' : 'Soin phare'}
                     </span>
                   )}
                 </div>
@@ -115,7 +115,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang, onSelect
                   className="w-full py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-300 text-xs font-bold text-teal-700 group-hover:text-teal-800 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
                 >
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{isAr ? 'حجز موعد' : isEn ? 'Book Appointment' : 'Prendre Rendez-vous'}</span>
+                  <span>{isAr ? 'حجز موعد' : isEn ? 'Book Appointment' : 'Prendre rendez-vous'}</span>
                   {isAr ? (
                     <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                   ) : (

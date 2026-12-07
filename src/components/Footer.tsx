@@ -42,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                     ? 'مركز ابتسامة الأفق لطب الأسنان بمراكش'
                     : isEn
                     ? 'Horizon Smile Dental Clinic Marrakech'
-                    : 'Horizon Smile Centre Dentaire Marrakech'
+                    : 'Centre Dentaire Horizon Smile Marrakech'
                 }
                 className="h-10 sm:h-11 w-auto object-contain"
                 loading="lazy"
@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 ? 'عيادة متخصصة في طب وجراحة وتجميل الأسنان بأحدث التقنيات الطبية والقشور التجميلية في مراكش المحاميد. راحتكم وسلامة ابتسامتكم أولويتنا.'
                 : isEn
                 ? 'Modern dental surgery and smile aesthetics practice in Mhamid, Marrakech. Specializing in professional teeth whitening, veneers, implants, and gentle dental care.'
-                : 'Cabinet dentaire moderne spécialisé en esthétique, éclaircissement dentaire et soins bucco-dentaires d’excellence à Marrakech Mhamid.'}
+                : 'Cabinet dentaire moderne spécialisé en esthétique, éclaircissement dentaire et soins bucco-dentaires d’excellence à Mhamid, Marrakech.'}
             </p>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -98,12 +98,12 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               </li>
               <li>
                 <a href="#cases" className="hover:text-teal-400 transition-colors">
-                  {isAr ? 'حالات قبل وبعد' : isEn ? 'Before & After Gallery' : 'Résultats Avant-Après'}
+                  {isAr ? 'حالات قبل وبعد' : isEn ? 'Before & After Gallery' : 'Résultats avant-après'}
                 </a>
               </li>
               <li>
                 <a href="#video-tour" className="hover:text-teal-400 transition-colors">
-                  {isAr ? 'فيديو جولة بالعيادة' : isEn ? 'Clinic Video Tour' : 'Visite vidéo de la clinique'}
+                  {isAr ? 'فيديو جولة بالعيادة' : isEn ? 'Clinic Video Tour' : 'Visite vidéo du cabinet'}
                 </a>
               </li>
               <li>
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               </li>
               <li>
                 <a href="#location" className="hover:text-teal-400 transition-colors">
-                  {isAr ? 'العنوان والموقع' : isEn ? 'Location & Access' : 'Accès & Horaires'}
+                  {isAr ? 'العنوان والموقع' : isEn ? 'Location & Access' : 'Accès & horaires'}
                 </a>
               </li>
             </ul>
@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
           {/* Contact & Location Details */}
           <div className="lg:col-span-4 space-y-3">
             <h3 className="text-xs font-bold text-white tracking-wide">
-              {isAr ? 'بيانات الاتصال والعنوان' : isEn ? 'Contact & Address' : 'Contact & Adresse'}
+              {isAr ? 'بيانات الاتصال والعنوان' : isEn ? 'Contact & Address' : 'Contact & adresse'}
             </h3>
 
             <div className="space-y-2.5 text-xs">

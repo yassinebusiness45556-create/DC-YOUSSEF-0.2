@@ -47,21 +47,21 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'العنوان وساعات العمل' : isEn ? 'Location & Operating Hours' : 'Accès & Coordonnées'}
+            {isAr ? 'العنوان وساعات العمل' : isEn ? 'Location & Operating Hours' : 'Accès & coordonnées'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
               ? 'موقع العيادة في قلب المحاميد بمراكش'
               : isEn
               ? 'Our Clinic in the Heart of Mhamid, Marrakech'
-              : 'Notre Cabinet à Mhamid, Marrakech'}
+              : 'Notre cabinet à Mhamid, Marrakech'}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
             {isAr
               ? 'موقع دقيق يسهل الوصول إليه، عمارة حديثة مجهزة بمصعد، ومواقف سيارات متوفرة لراحتكم.'
               : isEn
               ? 'Conveniently accessible, modern building equipped with an elevator, and easy parking.'
-              : 'Accès fluide, immeuble récent avec ascenseur et stationnement aisé.'}
+              : 'Accès facile, immeuble récent avec ascenseur et stationnement aisé.'}
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">
-                      {isAr ? 'العنوان الدقيق' : isEn ? 'Exact Address' : 'Adresse Complète'}
+                      {isAr ? 'العنوان الدقيق' : isEn ? 'Exact Address' : 'Adresse complète'}
                     </h3>
                     <span className="text-xs text-slate-500">
                       {isAr ? 'مراكش - المحاميد' : 'Marrakech - Mhamid'}
@@ -116,7 +116,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                       ? 'عمارة 1 · الطابق 3 (مصعد)'
                       : isEn
                       ? 'Bldg 1 · 3rd Fl. (Elevator)'
-                      : 'Imm 1 · 3ème ét. (Ascenseur)'}
+                      : 'Imm. 1 · 3ème ét. (ascenseur)'}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -150,10 +150,10 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm">
-                    {isAr ? 'أوقات العمل واستقبال المرضى' : isEn ? 'Consultation & Clinic Hours' : 'Horaires d’Ouverture'}
+                    {isAr ? 'أوقات العمل واستقبال المرضى' : isEn ? 'Consultation & Clinic Hours' : 'Horaires d’ouverture'}
                   </h3>
                   <span className="text-xs text-slate-500">
-                    {isAr ? 'طاقم العيادة في خدمتكم' : isEn ? 'At your service by appointment' : 'À votre écoute sur RDV'}
+                    {isAr ? 'طاقم العيادة في خدمتكم' : isEn ? 'At your service by appointment' : 'À votre écoute sur rendez-vous'}
                   </span>
                 </div>
               </div>
@@ -165,17 +165,21 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                       {isAr ? 'الإثنين - الجمعة' : isEn ? 'Monday – Friday' : 'Lundi – Vendredi'}
                     </span>
                     <span className="text-[11px] font-semibold text-teal-700">
-                      {isAr ? 'فترتان يومياً' : isEn ? '2 Sessions' : '2 Séances'}
+                      {isAr ? 'فترتان يومياً' : isEn ? '2 Sessions' : '2 séances'}
                     </span>
                   </div>
                   <div className="text-slate-600 flex flex-col gap-0.5 pt-0.5 tabular-nums" dir="ltr">
                     <div className="flex justify-between text-[11px]">
                       <span className="text-slate-500">{isAr ? 'الصباح:' : isEn ? 'Morning:' : 'Matin :'}</span>
-                      <strong className="text-slate-900">09:30 AM – 01:30 PM</strong>
+                      <strong className="text-slate-900">
+                        {isAr || isEn ? '09:30 AM – 01:30 PM' : '09h30 – 13h30'}
+                      </strong>
                     </div>
                     <div className="flex justify-between text-[11px]">
                       <span className="text-slate-500">{isAr ? 'المساء:' : isEn ? 'Afternoon:' : 'Après-midi :'}</span>
-                      <strong className="text-slate-900">03:00 PM – 07:00 PM</strong>
+                      <strong className="text-slate-900">
+                        {isAr || isEn ? '03:00 PM – 07:00 PM' : '15h00 – 19h00'}
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -184,7 +188,9 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                   <span className="font-bold text-slate-800">
                     {isAr ? 'السبت' : isEn ? 'Saturday' : 'Samedi'}
                   </span>
-                  <strong className="text-slate-900 tabular-nums" dir="ltr">09:30 AM – 01:30 PM</strong>
+                  <strong className="text-slate-900 tabular-nums" dir="ltr">
+                    {isAr || isEn ? '09:30 AM – 01:30 PM' : '09h30 – 13h30'}
+                  </strong>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-white border border-slate-200/80 flex justify-between items-center text-slate-500">

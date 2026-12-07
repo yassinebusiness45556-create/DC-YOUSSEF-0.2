@@ -29,7 +29,7 @@ const SEO_COPY: Record<
   fr: {
     title: 'Dentiste Marrakech – Horizon Smile | Dr. Youssef Ait Ouzdi',
     description:
-      'Cabinet et centre dentaire à Marrakech Mhamid (Dr. Youssef Ait Ouzdi). Soins dentaires, blanchiment médical, facettes et implants. Prenez rendez-vous.',
+      'Cabinet et centre dentaire à Mhamid, Marrakech (Dr. Youssef Ait Ouzdi) : soins dentaires, blanchiment médical, facettes et implants. Prenez rendez-vous.',
     locale: 'fr_MA',
     inLanguage: 'fr',
     clinicName: 'Centre Dentaire Horizon Smile – Dr. Youssef Ait Ouzdi',

@@ -19,8 +19,8 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang, onBookClick 
   const navLinks = [
     { href: '#about', label: isAr ? 'الدكتور' : isEn ? 'The Doctor' : 'Le Docteur' },
     { href: '#services', label: isAr ? 'العلاجات' : isEn ? 'Treatments' : 'Traitements' },
-    { href: '#cases', label: isAr ? 'قبل وبعد' : isEn ? 'Before & After' : 'Avant-Après' },
-    { href: '#video-tour', label: isAr ? 'جولة بالعيادة' : isEn ? 'Clinic Video' : 'Vidéo Clinique' },
+    { href: '#cases', label: isAr ? 'قبل وبعد' : isEn ? 'Before & After' : 'Avant-après' },
+    { href: '#video-tour', label: isAr ? 'جولة بالعيادة' : isEn ? 'Clinic Video' : 'Vidéo du cabinet' },
     { href: '#location', label: isAr ? 'الموقع' : isEn ? 'Location' : 'Accès' },
   ];
 
@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang, onBookClick 
                   ? 'مركز ابتسامة الأفق لطب الأسنان مراكش - Horizon Smile'
                   : isEn
                   ? 'Horizon Smile Dental Clinic Marrakech'
-                  : 'Horizon Smile Centre Dentaire Marrakech'
+                  : 'Centre Dentaire Horizon Smile Marrakech'
               }
               className="h-9 sm:h-11 w-auto object-contain"
               decoding="async"
@@ -145,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang, onBookClick 
               className="px-4 py-2 text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 active:bg-teal-800 rounded-lg shadow-xs transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>{isAr ? 'حجز موعد فوري' : isEn ? 'Book Appointment' : 'Prendre Rendez-vous'}</span>
+              <span>{isAr ? 'حجز موعد فوري' : isEn ? 'Book Appointment' : 'Prendre rendez-vous'}</span>
             </button>
           </div>
 
@@ -227,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang, onBookClick 
                 className="w-full py-3 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-lg shadow-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{isAr ? 'حجز موعد فوري' : isEn ? 'Book Appointment' : 'Prendre Rendez-vous'}</span>
+                <span>{isAr ? 'حجز موعد فوري' : isEn ? 'Book Appointment' : 'Prendre rendez-vous'}</span>
               </button>
 
               <a

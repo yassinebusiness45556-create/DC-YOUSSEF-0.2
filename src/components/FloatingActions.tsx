@@ -23,7 +23,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ lang }) => {
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-lg shadow-emerald-950/20 transition-transform hover:scale-105 whitespace-nowrap"
-        title={isAr ? 'راسلنا مباشرة على الواتساب' : isEn ? 'Chat on WhatsApp' : 'Discutez sur WhatsApp'}
+        title={isAr ? 'راسلنا مباشرة على الواتساب' : isEn ? 'Chat on WhatsApp' : 'Discuter sur WhatsApp'}
       >
         <WhatsAppIcon className="w-5 h-5 fill-white" />
         <span className="hidden sm:inline text-xs font-bold">

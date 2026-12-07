@@ -20,12 +20,12 @@ import { FloatingActions } from './components/FloatingActions';
 import { SeoManager } from './components/SeoManager';
 
 const getInitialLang = (): Language => {
-  if (typeof window === 'undefined') return 'ar';
+  if (typeof window === 'undefined') return 'fr';
   const param = new URLSearchParams(window.location.search).get('lang');
   if (param === 'ar' || param === 'fr' || param === 'en') {
     return param;
   }
-  return 'ar';
+  return 'fr';
 };
 
 export default function App() {

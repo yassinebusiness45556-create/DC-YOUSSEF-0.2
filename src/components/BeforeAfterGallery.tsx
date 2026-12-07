@@ -26,7 +26,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
     { id: 'all', labelAr: 'جميع الحالات', labelFr: 'Tous les cas', labelEn: 'All Results' },
     { id: 'whitening', labelAr: 'تبييض الأسنان', labelFr: 'Blanchiment', labelEn: 'Teeth Whitening' },
     { id: 'veneers', labelAr: 'هوليوود سمايل', labelFr: 'Hollywood Smile', labelEn: 'Hollywood Smile' },
-    { id: 'cleaning', labelAr: 'تنظيف وتلميع', labelFr: 'Détartrage & Soins', labelEn: 'Cleaning & Care' },
+    { id: 'cleaning', labelAr: 'تنظيف وتلميع', labelFr: 'Détartrage & soins', labelEn: 'Cleaning & Care' },
     { id: 'prothesis', labelAr: 'تعويضات وزراعة', labelFr: 'Prothèses', labelEn: 'Prosthetics' },
   ];
 
@@ -58,14 +58,14 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'نتائج حقيقية لمرضانا' : isEn ? 'Real Patient Smile Makeovers' : 'Résultats Réels de nos Patients'}
+            {isAr ? 'نتائج حقيقية لمرضانا' : isEn ? 'Real Patient Smile Makeovers' : 'Résultats réels de nos patients'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
               ? 'معرض حالات قبل وبعد بإشراف د. يوسف أيت أوزدي'
               : isEn
               ? 'Before & After Smile Transformations · Dr. Youssef Ait Ouzdi'
-              : 'Galerie Avant-Après · Signée Dr. Youssef Ait Ouzdi'}
+              : 'Galerie avant-après · Dr. Youssef Ait Ouzdi'}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
             {isAr

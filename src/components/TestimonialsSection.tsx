@@ -34,7 +34,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ lang }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'تقييمات حقيقية من Google' : isEn ? 'Verified Google Reviews' : 'Avis Vérifiés Google Maps'}
+            {isAr ? 'تقييمات حقيقية من Google' : isEn ? 'Verified Google Reviews' : 'Avis vérifiés Google Maps'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
@@ -48,7 +48,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ lang }
               ? 'تقييمات حقيقية وموثقة من مرضى زاروا عيادة ابتسامة الأفق بإشراف الدكتور يوسف أيت أوزدي في مراكش.'
               : isEn
               ? 'Real, verified feedback from patients treated at Horizon Smile dental practice in Marrakech.'
-              : 'Témoignages authentiques laissés par nos patients suite à leurs soins au cabinet Horizon Smile.'}
+              : 'Témoignages authentiques de nos patients à la suite de leurs soins au cabinet Horizon Smile.'}
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ lang }
                     ? 'بناءً على تقييمات المرضى في Google Maps'
                     : isEn
                     ? 'Based on verified patient reviews on Google Maps'
-                    : 'Basé sur les avis patients sur Google Maps'}
+                    : 'Basé sur les avis des patients sur Google Maps'}
                 </p>
               </div>
             </div>

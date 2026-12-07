@@ -19,7 +19,7 @@ export const CLINIC_INFO = {
   doctorNameFr: 'Dr. Youssef Ait Ouzdi',
   doctorNameEn: 'Dr. Youssef Ait Ouzdi',
   doctorTitleAr: 'طبيب وجراح الأسنان · تجميل وزراعة الأسنان',
-  doctorTitleFr: 'Chirurgien-Dentiste · Esthétique & Implantologie',
+  doctorTitleFr: 'Chirurgien-dentiste · Esthétique & Implantologie',
   doctorTitleEn: 'Dental Surgeon · Aesthetic & Implant Dentistry',
   phone: '06 60 13 22 63',
   phoneCompact: '0660132263',
@@ -48,6 +48,7 @@ export const CLINIC_INFO = {
     doctorPortrait: asset('_HorizonSmile__centredentaire__marrakech__1__a3f849b3_a3f849b3.jpg'),
     surgeryAction: asset('5_ab0769aa_ab0769aa.jpg'),
     clinicVideo: asset('WhatsApp_Video_2026-12-06_at_15.47.39_d19db0e0_d19db0e0.mp4'),
+    heroVideo: './assets/aistudio/IMG_3474_f2cb5770.MP4',
   },
 };
 
@@ -55,7 +56,7 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'whitening',
     titleAr: 'تبييض الأسنان الطبي',
-    titleFr: 'Blanchiment Dentaire Médical',
+    titleFr: 'Blanchiment dentaire médical',
     titleEn: 'Clinical Teeth Whitening',
     descriptionAr:
       'تفتيح آمن لدرجة لون الأسنان وإزالة التصبغات بمظهر طبيعي.',
@@ -69,12 +70,12 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'veneers',
     titleAr: 'ابتسامة هوليوود والقشور الخزفية',
-    titleFr: 'Facettes Dentaires Céramiques',
+    titleFr: 'Facettes dentaires en céramique',
     titleEn: 'Porcelain Dental Veneers',
     descriptionAr:
       'قشور خزفية رقيقة لتجميل الأسنان وتحسين مظهر الابتسامة.',
     descriptionFr:
-      'Fines pellicules de céramique pour harmoniser la forme et le sourire.',
+      'Fines pellicules de céramique pour harmoniser la forme des dents et le sourire.',
     descriptionEn:
       'Thin custom porcelain shells to enhance tooth shape and smile aesthetics.',
     iconName: 'Smile',
@@ -83,12 +84,12 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'prothesis',
     titleAr: 'زراعة الأسنان والتركيبات الثابتة',
-    titleFr: 'Implantologie & Prothèses Fixes',
+    titleFr: 'Implantologie et prothèses fixes',
     titleEn: 'Dental Implants & Fixed Prosthetics',
     descriptionAr:
       'تعويض الأسنان المفقودة واستعادة القدرة على المضغ بمظهر طبيعي.',
     descriptionFr:
-      'Remplacement des dents manquantes pour restaurer mastication et esthétique.',
+      'Remplacement des dents manquantes pour restaurer la mastication et l’esthétique.',
     descriptionEn:
       'Replacement of missing teeth to restore chewing comfort and natural look.',
     iconName: 'ShieldCheck',
@@ -96,7 +97,7 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'cleaning',
     titleAr: 'تنظيف الأسنان وإزالة الجير',
-    titleFr: 'Détartrage & Polissage Dentaire',
+    titleFr: 'Détartrage et polissage dentaire',
     titleEn: 'Scaling & Dental Polishing',
     descriptionAr:
       'إزالة التكلسات الجيرية والرواسب لحماية صحة اللثة والفم.',
@@ -109,12 +110,12 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'endodontics',
     titleAr: 'علاج الجذور وحشو العصب',
-    titleFr: 'Endodontie & Traitement Canalaire',
+    titleFr: 'Endodontie et traitement canalaire',
     titleEn: 'Root Canal Therapy (Endodontics)',
     descriptionAr:
       'علاج قنوات الجذور وتطهيرها لحماية السن الطبيعي وتخفيف الألم.',
     descriptionFr:
-      'Soin et obturation des canaux pour soulager et conserver la dent.',
+      'Soin et obturation des canaux pour soulager la douleur et conserver la dent.',
     descriptionEn:
       'Cleansing and sealing infected canals to preserve teeth and relieve pain.',
     iconName: 'HeartPulse',
@@ -122,7 +123,7 @@ export const SERVICES_DATA: TreatmentService[] = [
   {
     id: 'orthodontics',
     titleAr: 'تقويم الأسنان وتعديل الإطباق',
-    titleFr: 'Orthodontie & Correction de l’Occlusion',
+    titleFr: 'Orthodontie et correction de l’occlusion',
     titleEn: 'Orthodontics & Bite Correction',
     descriptionAr:
       'تعديل اصطفاف الأسنان غير المنتظمة للحصول على ابتسامة متناسقة.',
@@ -140,7 +141,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     treatmentType: 'veneers',
     imageSrc: asset('Un_sourire_qui_change_tout___Horizonsmile__centredentaire__Marrakech_bb7a90f6_bb7a90f6.jpg'),
     titleAr: 'تحول كامل للابتسامة — تجميل الأسنان الأمامية',
-    titleFr: 'Transformation Complète du Sourire',
+    titleFr: 'Transformation complète du sourire',
     titleEn: 'Complete Aesthetic Smile Makeover',
     categoryAr: 'هوليوود سمايل',
     categoryFr: 'Hollywood Smile',
@@ -158,7 +159,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     imageSrc:
       asset('______________Blanchiment_dentaire_Horizonsmile__centredentaire__marrakech__Blanchiment__whiteni_77c41182_77c41182.jpg'),
     titleAr: 'تبييض طبي احترافي للأسنان',
-    titleFr: 'Blanchiment Dentaire Professionnel',
+    titleFr: 'Blanchiment dentaire professionnel',
     titleEn: 'Clinical Teeth Whitening Result',
     categoryAr: 'تبييض الأسنان',
     categoryFr: 'Blanchiment',
@@ -166,7 +167,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     descriptionAr:
       'تفتيح ملحوظ للون الطبيعي للأسنان مع الحفاظ على شفافية المينا وبريق صحي خالٍ من الحساسية.',
     descriptionFr:
-      'Éclaircissement notable de l’émail tout en conservant sa translucidité naturelle et sans sensibilité post-opératoire.',
+      'Éclaircissement notable de l’émail tout en préservant sa translucidité naturelle, sans sensibilité postopératoire.',
     descriptionEn:
       'Significant natural shade brightening while preserving enamel translucency with zero post-treatment sensitivity.',
   },
@@ -176,10 +177,10 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     imageSrc:
       asset('_____________________horizonsmile__centredentaire__marrakech__blanchiment__whitening_f12fb0f4_f12fb0f4.jpg'),
     titleAr: 'علاج اللثة وإزالة التصبغات وتفتيح الأسنان',
-    titleFr: 'Détartrage, Soin Gingival & Éclaircissement',
+    titleFr: 'Détartrage, soin gingival et éclaircissement',
     titleEn: 'Deep Cleaning, Stain Removal & Brightening',
     categoryAr: 'تنظيف وتلميع',
-    categoryFr: 'Détartrage & Soins',
+    categoryFr: 'Détartrage & soins',
     categoryEn: 'Cleaning & Care',
     descriptionAr:
       'إزالة الجير والتصبغات العميقة وتجميل حواف الأسنان السفلية والعلوية لإعادة النضارة للابتسامة.',
@@ -193,10 +194,10 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     treatmentType: 'prothesis',
     imageSrc: asset('_Horizonsmile__centredentaire__marrakech_165829f6_165829f6.jpg'),
     titleAr: 'إعادة تأهيل الفك بالتركيبات الثابتة',
-    titleFr: 'Réhabilitation Prothétique Fixe',
+    titleFr: 'Réhabilitation prothétique fixe',
     titleEn: 'Fixed Prosthetic Smile Rehabilitation',
     categoryAr: 'تعويضات ثابتة',
-    categoryFr: 'Prothèses Fixes',
+    categoryFr: 'Prothèses fixes',
     categoryEn: 'Fixed Prosthetics',
     descriptionAr:
       'تعويض الأسنان المفقودة والمتضررة بتركيبة ثابتة مريحة تعيد للمريض القدرة على المضغ والابتسام بثقة.',
@@ -222,7 +223,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     commentAr:
       'فريق رائع ومرحّب جداً.. مليكة في الاستقبال لطيفة للغاية، والدكتور يوسف محترف ومتواضع جداً. أنصحكم بزيارة عيادته للعناية بالأسنان.',
     commentFr:
-      'Une équipe formidable et très accueillante.. Malika à l’accueil est adorable, et le Dr. Youssef est très professionnel et humble. Je vous conseille vivement de visiter son cabinet.',
+      'Une équipe formidable et très accueillante... Malika, à l’accueil, est adorable, et le Dr. Youssef est très professionnel et humble. Je vous conseille vivement son cabinet.',
     commentEn:
       'Such a great team, and very welcoming.. Malika at reception is wonderful too, and Dr. Youssef is very professional and humble. I advise you to visit his clinic for dental care.',
     ownerReply: {
@@ -272,7 +273,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     commentAr:
       'تجربة رائعة مع الدكتور يوسف أيت وازدي. طبيب محترف وخلوق يهتم براحة المريض ويشرح كل شيء بوضوح. قمت بإزالة تصبغات الأسنان وكانت النتيجة جميلة جداً وأعجبني حرصه على الحفاظ على الأسنان الطبيعية. شكراً له على حسن الاستقبال والعمل المتقن أنصح به بكل سرور.',
     commentFr:
-      'Excellente expérience avec le Dr. Youssef Ait Ouzdi. Un médecin professionnel et bienveillant qui veille au confort du patient et explique chaque étape clairement. Résultat superbe et grand respect des dents naturelles.',
+      'Excellente expérience avec le Dr. Youssef Ait Ouzdi. Un praticien professionnel et bienveillant qui veille au confort du patient et explique chaque étape clairement. Un résultat superbe, dans le plus grand respect des dents naturelles.',
     commentEn:
       'Wonderful experience with Dr. Youssef Ait Ouzdi. A professional and courteous doctor who prioritizes patient comfort and explains everything clearly. Very natural stain removal result.',
   },
@@ -286,18 +287,18 @@ export const FAQ_DATA: FaqItem[] = [
     answerAr:
       'يتم إجراء خلع الأسنان باستخدام التخدير الموضعي المناسب للحد من الانزعاج، مع توفير التوجيهات الطبية اللازمة للعناية بمكان الخلع.',
     answerFr:
-      'Vous ne ressentez aucune douleur pendant l’intervention grâce à une anesthésie locale efficace. Nous veillons à votre confort absolu et vous prodiguons les conseils post-opératoires.',
+      'Vous ne ressentez aucune douleur pendant l’intervention grâce à une anesthésie locale efficace. Nous veillons à votre confort absolu et vous prodiguons tous les conseils postopératoires nécessaires.',
     answerEn:
       'You will not feel pain during extraction thanks to effective local anesthesia. We ensure your absolute comfort and provide clear post-extraction care guidelines.',
   },
   {
     questionAr: 'كم تستغرق جلسة تنظيف الأسنان وإزالة الجير؟',
-    questionFr: 'Combien de temps dure une séance de détartrage et polissage ?',
+    questionFr: 'Combien de temps dure une séance de détartrage et de polissage ?',
     questionEn: 'How long does a dental scaling and polishing session take?',
     answerAr:
       'تستغرق جلسة التنظيف وإزالة التكلسات الجيرية عادة ما بين 30 إلى 45 دقيقة، حيث تتم إزالة الجير المترسب فوق وتحت اللثة بأجهزة الموجات الصوتية الحديثة مع تلميع الأسنان لحماية اللثة وانتعاش الفم.',
     answerFr:
-      'La séance de détartrage dure généralement entre 30 et 45 minutes. Elle permet d’éliminer le tartre et la plaque dentaire avec des ultrasouffles modernes et de polir les dents.',
+      'La séance de détartrage dure généralement entre 30 et 45 minutes. Elle permet d’éliminer le tartre et la plaque dentaire grâce à des appareils à ultrasons modernes et de polir les dents.',
     answerEn:
       'A scaling and polishing session typically takes between 30 and 45 minutes, effectively removing calculus using ultrasonic technology and polishing for optimal gum health.',
   },
@@ -319,7 +320,7 @@ export const FAQ_DATA: FaqItem[] = [
     answerAr:
       'نعم، نقدم رعاية شاملة للثة تشمل تشخيص التهابات اللثة، إزالة الجير والتكلسات المسببة للنزيف، وتقديم الإرشادات العلاجية لاستعادة صحة الأنسجة المحيطة بالأسنان.',
     answerFr:
-      'Oui, nous prenons en charge les soins parodontaux incluant le traitement des gingivites, le détartrage-surfaçage et les conseils d’hygiène pour restaurer la santé gingivale.',
+      'Oui, nous prenons en charge les soins parodontaux, incluant le traitement des gingivites, le détartrage-surfaçage et les conseils d’hygiène pour restaurer la santé gingivale.',
     answerEn:
       'Yes, we provide comprehensive periodontal care including diagnosis of gum inflammation, professional scaling to stop bleeding, and hygiene instructions for healthy tissues.',
   },

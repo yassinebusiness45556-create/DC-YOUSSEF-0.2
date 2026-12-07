@@ -83,7 +83,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         ? 'فحص وتشخيص عام للأسنان'
         : isEn
         ? 'Comprehensive Oral Examination & Checkup'
-        : 'Consultation générale & Bilan';
+        : 'Consultation générale & bilan';
     }
     if (formData.serviceId === 'emergency') {
       return isAr
@@ -133,7 +133,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     } else if (isEn) {
       message = `Hello Dr. Youssef Ait Ouzdi,\nI would like to request an appointment at Horizon Smile Dental Clinic Marrakech:\n\nName: ${trimmedName}\nPhone: ${formData.phone.trim()}\nService: ${serviceName}\nPreferred Date: ${formData.preferredDate}\nPreferred Time: ${formData.preferredTime}\nNotes: ${formData.notes.trim() || 'None'}`;
     } else {
-      message = `Bonjour Dr. Youssef Ait Ouzdi,\nJe souhaite prendre un rendez-vous au centre Horizon Smile Marrakech :\n\nNom : ${trimmedName}\nTéléphone : ${formData.phone.trim()}\nSoin souhaité : ${serviceName}\nDate préférée : ${formData.preferredDate}\nCréneau horaire : ${formData.preferredTime}\nNotes : ${formData.notes.trim() || 'Aucune'}`;
+      message = `Bonjour Dr. Youssef Ait Ouzdi,\nJe souhaite prendre un rendez-vous au Centre Dentaire Horizon Smile à Marrakech :\n\nNom : ${trimmedName}\nTéléphone : ${formData.phone.trim()}\nSoin souhaité : ${serviceName}\nDate souhaitée : ${formData.preferredDate}\nCréneau horaire : ${formData.preferredTime}\nRemarques : ${formData.notes.trim() || 'Aucune'}`;
     }
 
     const encoded = encodeURIComponent(message);
@@ -148,14 +148,14 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <p className="text-xs font-bold text-teal-700 tracking-wide mb-2">
-            {isAr ? 'حجز المواعيد' : isEn ? 'Book an Appointment' : 'Prise de Rendez-vous'}
+            {isAr ? 'حجز المواعيد' : isEn ? 'Book an Appointment' : 'Prise de rendez-vous'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
             {isAr
               ? 'احجز موعد استشارتك مع د. يوسف أيت أوزدي'
               : isEn
               ? 'Schedule Your Consultation with Dr. Youssef Ait Ouzdi'
-              : 'Planifiez Votre Consultation avec le Dr. Youssef'}
+              : 'Planifiez votre consultation avec le Dr. Youssef'}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
             {isAr
@@ -223,7 +223,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           ? 'إرسال وتأكيد عبر واتساب الآن'
                           : isEn
                           ? 'Open WhatsApp & Send Request'
-                          : 'Ouvrir WhatsApp et Envoyer'}
+                          : 'Ouvrir WhatsApp et envoyer'}
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 opacity-85" />
                     </a>
@@ -253,7 +253,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="booking-fullname" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        {isAr ? 'الاسم الكامل *' : isEn ? 'Full Name *' : 'Nom et Prénom *'}
+                        {isAr ? 'الاسم الكامل *' : isEn ? 'Full Name *' : 'Nom et prénom *'}
                       </label>
                       <div className="relative">
                         <User
@@ -267,7 +267,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           required
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          placeholder={isAr ? 'مثال: كريم المنصوري' : isEn ? 'e.g. Karim Mansouri' : 'ex. Karim Mansouri'}
+                          placeholder={isAr ? 'مثال: كريم المنصوري' : isEn ? 'e.g. Karim Mansouri' : 'Ex. : Karim Mansouri'}
                           className={`w-full py-2.5 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 text-sm text-slate-900 transition-colors outline-hidden ${
                             isAr ? 'pl-3 pr-10 text-right' : 'pr-3 pl-10 text-left'
                           }`}
@@ -277,7 +277,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
                     <div>
                       <label htmlFor="booking-phone" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        {isAr ? 'رقم الهاتف (للتأكيد والتواصل) *' : isEn ? 'Phone Number (for confirmation) *' : 'Numéro de Téléphone *'}
+                        {isAr ? 'رقم الهاتف (للتأكيد والتواصل) *' : isEn ? 'Phone Number (for confirmation) *' : 'Numéro de téléphone *'}
                       </label>
                       <div className="relative">
                         <Phone
@@ -303,7 +303,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
                   <div>
                     <label htmlFor="booking-service" className="block text-xs font-bold text-slate-700 mb-1.5">
-                      {isAr ? 'نوع العلاج أو الاستشارة المطلوبة *' : isEn ? 'Desired Treatment or Consultation *' : 'Traitement ou Consultation *'}
+                      {isAr ? 'نوع العلاج أو الاستشارة المطلوبة *' : isEn ? 'Desired Treatment or Consultation *' : 'Traitement ou consultation *'}
                     </label>
                     <select
                       id="booking-service"
@@ -317,7 +317,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         </option>
                       ))}
                       <option value="general-consultation">
-                        {isAr ? 'فحص وتشخيص عام للأسنان' : isEn ? 'Comprehensive Oral Examination & Checkup' : 'Consultation générale & Bilan'}
+                        {isAr ? 'فحص وتشخيص عام للأسنان' : isEn ? 'Comprehensive Oral Examination & Checkup' : 'Consultation générale & bilan'}
                       </option>
                       <option value="emergency">
                         {isAr ? 'طوارئ وألم حاد في الأسنان' : isEn ? 'Emergency Dental Care (Severe Toothache)' : 'Urgence dentaire (douleur aiguë)'}
@@ -376,7 +376,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           ? 'مثال: أرغب في تبييض قبل مناسبة، أو لدي ألم في الضرس العلوي...'
                           : isEn
                           ? 'e.g. Seeking smile makeover before an event, or pain in upper molar...'
-                          : 'ex. Préférence pour un RDV en fin de journée...'
+                          : 'Ex. : Préférence pour un rendez-vous en fin de journée...'
                       }
                       className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 text-sm text-slate-900 transition-colors outline-hidden resize-none"
                     />
