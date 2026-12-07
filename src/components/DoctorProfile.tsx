@@ -146,11 +146,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
             {isAr ? 'تعرف على طبيبكم' : isEn ? 'About the Practitioner' : 'À propos du praticien'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
-            {isAr
-              ? 'الدكتور يوسف أيت أوزدي وعيادة ابتسامة الأفق'
-              : isEn
-              ? 'Dr. Youssef Ait Ouzdi & Horizon Smile Center'
-              : 'Dr. Youssef Ait Ouzdi & Centre Horizon Smile'}
+            {getDoctorName()}
           </h2>
           <p className="mt-3 text-base text-slate-600">
             {isAr
