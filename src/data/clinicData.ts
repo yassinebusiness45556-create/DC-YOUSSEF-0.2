@@ -122,15 +122,15 @@ export const SERVICES_DATA: TreatmentService[] = [
   },
   {
     id: 'orthodontics',
-    titleAr: 'تقويم الأسنان وتعديل الإطباق',
-    titleFr: 'Orthodontie et correction de l’occlusion',
-    titleEn: 'Orthodontics & Bite Correction',
+    titleAr: 'تقويم الأسنان والمقومات الشفافة',
+    titleFr: 'Orthodontie et aligneurs invisibles',
+    titleEn: 'Orthodontics & Clear Aligners',
     descriptionAr:
-      'تعديل اصطفاف الأسنان غير المنتظمة للحصول على ابتسامة متناسقة.',
+      'تعديل اصطفاف الأسنان وتصحيح الإطباق باستخدام تقويم الأسنان أو القوالب الشفافة غير المرئية للحصول على ابتسامة متناسقة ومريحة.',
     descriptionFr:
-      'Alignement des dents et correction de l’engrènement pour un sourire harmonieux.',
+      'Alignement des dents par appareils orthodontiques ou aligneurs transparents discrets, avec correction de l’occlusion pour un sourire harmonieux et équilibré.',
     descriptionEn:
-      'Alignment of teeth and bite correction for a balanced, harmonious smile.',
+      'Teeth alignment and bite correction using modern orthodontics or discreet clear aligners for a balanced, harmonious smile.',
     iconName: 'Activity',
   },
 ];
@@ -323,5 +323,16 @@ export const FAQ_DATA: FaqItem[] = [
       'Oui, nous prenons en charge les soins parodontaux, incluant le traitement des gingivites, le détartrage-surfaçage et les conseils d’hygiène pour restaurer la santé gingivale.',
     answerEn:
       'Yes, we provide comprehensive periodontal care including diagnosis of gum inflammation, professional scaling to stop bleeding, and hygiene instructions for healthy tissues.',
+  },
+  {
+    questionAr: 'هل توفرون تقويم الأسنان بالمقومات الشفافة إضافة إلى التقويم التقليدي؟',
+    questionFr: 'Proposez-vous des aligneurs invisibles en plus de l’orthodontie classique ?',
+    questionEn: 'Do you offer clear aligners in addition to traditional orthodontics?',
+    answerAr:
+      'نعم، نوفر حلول تقويم الأسنان المناسبة لكل حالة، بما في ذلك القوالب الشفافة القابلة للإزالة، والتي تتميز بمظهرها غير المرئي وراحتها مع تسهيل العناية اليومية بنظافة الفم والأسنان.',
+    answerFr:
+      'Oui, nous proposons des solutions d’orthodontie adaptées à chaque patient, incluant les aligneurs transparents amovibles. Discrets et confortables, ils permettent de réaligner les dents progressivement tout en facilitant l’hygiène bucco-dentaire au quotidien.',
+    answerEn:
+      'Yes, we offer tailored orthodontic options including removable clear aligners. Discreet and comfortable, they gradually align your teeth while making daily brushing and oral hygiene easy.',
   },
 ];

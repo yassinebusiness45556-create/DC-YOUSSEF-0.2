@@ -93,10 +93,10 @@ export const Hero: React.FC<HeroProps> = ({ lang, onBookClick }) => {
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 {isAr
-                  ? 'في عيادة ومركز طب وتجميل الأسنان ابتسامة الأفق بالمحاميد مراكش، نوفر لكم رعاية فموية متكاملة وطب أسنان علاجي وتجميلي: تبييض الأسنان الطبي، القشور الخزفية، زراعة الأسنان وعلاج الجذور بأحدث التجهيزات الدقيقة وتحت تخدير موضعي لتأمين راحة المريض.'
+                  ? 'في عيادة ومركز طب وتجميل الأسنان ابتسامة الأفق بالمحاميد مراكش، نوفر لكم رعاية فموية متكاملة وطب أسنان علاجي وتجميلي: تبييض الأسنان الطبي، القشور الخزفية، زراعة الأسنان، تقويم الأسنان والمقومات الشفافة، وعلاج الجذور بأحدث التجهيزات الدقيقة وتحت تخدير موضعي لتأمين راحة المريض.'
                   : isEn
-                  ? 'Your dental clinic in Mhamid, Marrakech for comprehensive oral care and aesthetic dentistry: clinical teeth whitening, Hollywood Smile veneers, dental implants, and endodontics with optimal patient comfort.'
-                  : 'Votre cabinet et centre dentaire à Mhamid, Marrakech, pour des soins dentaires complets et une dentisterie esthétique de précision : éclaircissement dentaire, facettes et implants, dans le plus grand respect du confort du patient.'}
+                  ? 'Your dental clinic in Mhamid, Marrakech for comprehensive oral care and aesthetic dentistry: clinical teeth whitening, Hollywood Smile veneers, dental implants, orthodontics & clear aligners, and endodontics with optimal patient comfort.'
+                  : 'Votre cabinet et centre dentaire à Mhamid, Marrakech, pour des soins dentaires complets et une dentisterie esthétique de précision : éclaircissement dentaire, facettes, implants, orthodontie et aligneurs invisibles, dans le plus grand respect du confort du patient.'}
               </p>
             </div>
 
