@@ -1,5 +1,18 @@
-import React from 'react';
-import { Award, ShieldCheck, Heart, Sparkles, Clock, MapPin } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Award,
+  ShieldCheck,
+  Heart,
+  Sparkles,
+  Clock,
+  MapPin,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  Maximize2,
+  X,
+} from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 import { Language } from '../types/clinic';
 
@@ -10,6 +23,13 @@ interface DoctorProfileProps {
 export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
   const isAr = lang === 'ar';
   const isEn = lang === 'en';
+
+  const inlineVideoRef = useRef<HTMLVideoElement>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
+
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const commitments = [
     {
@@ -68,6 +88,56 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
     return CLINIC_INFO.doctorNameFr;
   };
 
+  const toggleInlinePlay = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    const video = inlineVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleInlineMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = inlineVideoRef.current;
+    if (!video) return;
+    video.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
+  const openExpandedVideo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (inlineVideoRef.current && !inlineVideoRef.current.paused) {
+      inlineVideoRef.current.pause();
+      setIsPlaying(false);
+    }
+    setIsExpanded(true);
+  };
+
+  const closeExpandedVideo = () => {
+    if (modalVideoRef.current) {
+      modalVideoRef.current.pause();
+    }
+    setIsExpanded(false);
+    if (inlineVideoRef.current) {
+      inlineVideoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  };
+
+  useEffect(() => {
+    if (!isExpanded) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeExpandedVideo();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExpanded]);
+
   return (
     <section id="about" className="py-16 lg:py-20 bg-white border-y border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,29 +162,76 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 items-stretch">
-          {/* Left Column: Clinical Image & Quick Facts */}
+          {/* Left Column: Clinic Video (horizontal inline, vertical when enlarged) & Quick Facts */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex-1 min-h-[320px]">
-              <img
-                src={CLINIC_INFO.media.surgeryAction}
-                alt={
-                  isAr
-                    ? 'الدكتور يوسف أيت أوزدي أثناء جلسة علاج الأسنان في مراكش'
-                    : isEn
-                    ? 'Dr. Youssef Ait Ouzdi performing dental care in Marrakech'
-                    : 'Dr. Youssef Ait Ouzdi lors d’un soin dentaire au cabinet à Marrakech'
-                }
-                className="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 inset-x-4 text-white">
-                <span className="text-xs font-semibold text-teal-300 block mb-0.5">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col shadow-sm">
+              <div
+                onClick={openExpandedVideo}
+                className="relative aspect-video w-full bg-[#002B30] overflow-hidden cursor-pointer group"
+              >
+                <video
+                  ref={inlineVideoRef}
+                  src={CLINIC_INFO.media.heroVideo}
+                  poster={CLINIC_INFO.media.doctorPortrait}
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                  autoPlay
+                  muted={isMuted}
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20 pointer-events-none" />
+
+                <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>
+                      {isAr ? 'داخل العيادة · فيديو' : isEn ? 'Inside the Clinic' : 'Au cœur du cabinet'}
+                    </span>
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={toggleInlinePlay}
+                      className="p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white backdrop-blur-md transition-colors cursor-pointer"
+                      aria-label={isPlaying ? 'Pause' : 'Play'}
+                    >
+                      {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={toggleInlineMute}
+                      className="p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white backdrop-blur-md transition-colors cursor-pointer"
+                      aria-label={isMuted ? 'Unmute' : 'Mute'}
+                    >
+                      {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={openExpandedVideo}
+                    className="px-3 py-1.5 rounded-lg bg-teal-600/95 hover:bg-teal-500 text-white text-xs font-bold backdrop-blur-md shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                    aria-label={isAr ? 'تكبير الفيديو' : isEn ? 'Expand video' : 'Agrandir la vidéo'}
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>{isAr ? 'تكبير العرض' : isEn ? 'Full View' : 'Agrandir'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-4 bg-white border-t border-slate-100">
+                <span className="text-xs font-semibold text-teal-700 block mb-0.5">
                   {isAr ? 'داخل قاعة العلاج' : isEn ? 'Modern Treatment Operatory' : 'Salle de soins moderne'}
                 </span>
-                <p className="text-sm font-bold">
+                <p className="text-sm font-bold text-slate-900">
                   {isAr
                     ? 'عناية فائقة وتركيز كامل مع كل حالة'
                     : isEn
@@ -216,6 +333,49 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
           </div>
         </div>
       </div>
+
+      {/* Expanded Modal: Switches display to full vertical format */}
+      {isExpanded && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={closeExpandedVideo}
+          role="dialog"
+          aria-modal="true"
+          aria-label={isAr ? 'عرض الفيديو الكامل' : isEn ? 'Expanded Clinic Video' : 'Vidéo du cabinet en grand format'}
+        >
+          <div
+            className="relative flex flex-col items-center max-w-md w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-full flex items-center justify-between text-white mb-3 px-1">
+              <div>
+                <p className="text-sm font-bold">{getDoctorName()}</p>
+                <p className="text-xs text-teal-300">{CLINIC_INFO.brandName} · Marrakech</p>
+              </div>
+              <button
+                type="button"
+                onClick={closeExpandedVideo}
+                className="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative w-full max-h-[82vh] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15">
+              <video
+                ref={modalVideoRef}
+                src={CLINIC_INFO.media.heroVideo}
+                className="w-full h-full object-contain bg-black"
+                autoPlay
+                controls
+                playsInline
+                loop
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

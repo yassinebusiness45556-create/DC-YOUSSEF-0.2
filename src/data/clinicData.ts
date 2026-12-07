@@ -139,7 +139,7 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
   {
     id: 'case-hollywood-smile',
     treatmentType: 'veneers',
-    imageSrc: asset('Un_sourire_qui_change_tout___Horizonsmile__centredentaire__Marrakech_bb7a90f6_bb7a90f6.jpg'),
+    imageSrc: './assets/aistudio/WhatsApp_Image_2026-12-07_at_16.07.11_d23af89b.jpeg',
     titleAr: 'تحول كامل للابتسامة — تجميل الأسنان الأمامية',
     titleFr: 'Transformation complète du sourire',
     titleEn: 'Complete Aesthetic Smile Makeover',

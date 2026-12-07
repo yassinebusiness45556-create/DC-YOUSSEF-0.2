@@ -1,19 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   Phone,
   Calendar,
   MapPin,
   CheckCircle2,
   Star,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  Maximize2,
-  X,
+  ArrowRight,
+  ArrowLeft,
 } from 'lucide-react';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
-import { CLINIC_INFO } from '../data/clinicData';
+import { BEFORE_AFTER_CASES, CLINIC_INFO } from '../data/clinicData';
 import { Language } from '../types/clinic';
 
 interface HeroProps {
@@ -24,13 +20,6 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ lang, onBookClick }) => {
   const isAr = lang === 'ar';
   const isEn = lang === 'en';
-
-  const inlineVideoRef = useRef<HTMLVideoElement>(null);
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
-
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   const getDoctorName = () => {
     if (isAr) return CLINIC_INFO.doctorNameAr;
@@ -49,56 +38,6 @@ export const Hero: React.FC<HeroProps> = ({ lang, onBookClick }) => {
     if (isEn) return CLINIC_INFO.addressEn;
     return CLINIC_INFO.addressFr;
   };
-
-  const toggleInlinePlay = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    const video = inlineVideoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleInlineMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const video = inlineVideoRef.current;
-    if (!video) return;
-    video.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
-  const openExpandedVideo = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    if (inlineVideoRef.current && !inlineVideoRef.current.paused) {
-      inlineVideoRef.current.pause();
-      setIsPlaying(false);
-    }
-    setIsExpanded(true);
-  };
-
-  const closeExpandedVideo = () => {
-    if (modalVideoRef.current) {
-      modalVideoRef.current.pause();
-    }
-    setIsExpanded(false);
-    if (inlineVideoRef.current) {
-      inlineVideoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-    }
-  };
-
-  useEffect(() => {
-    if (!isExpanded) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeExpandedVideo();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isExpanded]);
 
   return (
     <section className="relative overflow-hidden pt-10 pb-16 lg:py-20 bg-linear-to-b from-teal-50/60 via-white to-slate-50">
@@ -214,73 +153,27 @@ export const Hero: React.FC<HeroProps> = ({ lang, onBookClick }) => {
             </div>
           </div>
 
-          {/* Horizontal Clinic Video Preview (expands to full vertical view on click) */}
+          {/* Authentic Clinical Operatory Photo & Before/After Highlight */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-xl lg:max-w-none space-y-3">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-teal-900/20 bg-white">
-                {/* Landscape / Horizontal Video Frame */}
-                <div
-                  onClick={openExpandedVideo}
-                  className="relative aspect-video w-full bg-[#002B30] overflow-hidden cursor-pointer group"
-                >
-                  <video
-                    ref={inlineVideoRef}
-                    src={CLINIC_INFO.media.heroVideo}
-                    poster={CLINIC_INFO.media.doctorPortrait}
-                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
-                    autoPlay
-                    muted={isMuted}
-                    loop
-                    playsInline
-                    preload="metadata"
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
+              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-teal-900/20 bg-white group">
+                <div className="relative h-[290px] sm:h-[330px] w-full bg-[#004E56] overflow-hidden">
+                  <img
+                    src={CLINIC_INFO.media.surgeryAction}
+                    alt={
+                      isAr
+                        ? 'الدكتور يوسف أيت أوزدي أثناء جلسة علاج الأسنان في مراكش'
+                        : isEn
+                        ? 'Dr. Youssef Ait Ouzdi performing dental care in Marrakech'
+                        : 'Dr. Youssef Ait Ouzdi lors d’un soin dentaire au cabinet à Marrakech'
+                    }
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
                   />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20 pointer-events-none" />
-
-                  {/* Top badge */}
-                  <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>
-                        {isAr ? 'داخل العيادة · فيديو' : isEn ? 'Inside the Clinic' : 'Au cœur du cabinet'}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Bottom video controls */}
-                  <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={toggleInlinePlay}
-                        className="p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white backdrop-blur-md transition-colors cursor-pointer"
-                        aria-label={isPlaying ? 'Pause' : 'Play'}
-                      >
-                        {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={toggleInlineMute}
-                        className="p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white backdrop-blur-md transition-colors cursor-pointer"
-                        aria-label={isMuted ? 'Unmute' : 'Mute'}
-                      >
-                        {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                      </button>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={openExpandedVideo}
-                      className="px-3 py-1.5 rounded-lg bg-teal-600/95 hover:bg-teal-500 text-white text-xs font-bold backdrop-blur-md shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
-                      aria-label={isAr ? 'تكبير الفيديو' : isEn ? 'Expand video' : 'Agrandir la vidéo'}
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>{isAr ? 'تكبير العرض' : isEn ? 'Full View' : 'Agrandir'}</span>
-                    </button>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#003137]/40 via-transparent to-transparent pointer-events-none" />
                 </div>
 
                 {/* Doctor Identity Footer */}
@@ -297,53 +190,72 @@ export const Hero: React.FC<HeroProps> = ({ lang, onBookClick }) => {
                   </div>
                 </div>
               </div>
+
+              {/* Hollywood Smile Before & After Photo Card */}
+              <a
+                href="#cases"
+                className="flex items-center gap-4 p-3 rounded-xl shadow-sm border border-slate-200 bg-white hover:border-teal-300 hover:shadow-md transition-all group"
+              >
+                <div className="relative w-24 aspect-[3/4] rounded-lg overflow-hidden bg-[#002B30] shrink-0">
+                  <img
+                    src={BEFORE_AFTER_CASES[0].imageSrc}
+                    alt={
+                      isAr
+                        ? BEFORE_AFTER_CASES[0].titleAr
+                        : isEn
+                        ? BEFORE_AFTER_CASES[0].titleEn
+                        : BEFORE_AFTER_CASES[0].titleFr
+                    }
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-teal-700">
+                    <span>
+                      {isAr
+                        ? BEFORE_AFTER_CASES[0].categoryAr
+                        : isEn
+                        ? BEFORE_AFTER_CASES[0].categoryEn
+                        : BEFORE_AFTER_CASES[0].categoryFr}
+                    </span>
+                    <span aria-hidden="true" className="text-slate-300">·</span>
+                    <span className="text-slate-500 font-semibold">
+                      {isAr ? 'قبل وبعد' : isEn ? 'Before & After' : 'Avant / Après'}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">
+                    {isAr
+                      ? BEFORE_AFTER_CASES[0].titleAr
+                      : isEn
+                      ? BEFORE_AFTER_CASES[0].titleEn
+                      : BEFORE_AFTER_CASES[0].titleFr}
+                  </h3>
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    {isAr
+                      ? BEFORE_AFTER_CASES[0].descriptionAr
+                      : isEn
+                      ? BEFORE_AFTER_CASES[0].descriptionEn
+                      : BEFORE_AFTER_CASES[0].descriptionFr}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 pt-0.5">
+                    <span>
+                      {isAr ? 'معاينة النتائج' : isEn ? 'View before & after' : 'Voir la galerie avant-après'}
+                    </span>
+                    {isAr ? (
+                      <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+                    ) : (
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    )}
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Expanded Modal: Switches display to full vertical format */}
-      {isExpanded && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={closeExpandedVideo}
-          role="dialog"
-          aria-modal="true"
-          aria-label={isAr ? 'عرض الفيديو الكامل' : isEn ? 'Expanded Clinic Video' : 'Vidéo du cabinet en grand format'}
-        >
-          <div
-            className="relative flex flex-col items-center max-w-md w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="w-full flex items-center justify-between text-white mb-3 px-1">
-              <div>
-                <p className="text-sm font-bold">{getDoctorName()}</p>
-                <p className="text-xs text-teal-300">{CLINIC_INFO.brandName} · Marrakech</p>
-              </div>
-              <button
-                type="button"
-                onClick={closeExpandedVideo}
-                className="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
-                aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="relative w-full max-h-[82vh] aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15">
-              <video
-                ref={modalVideoRef}
-                src={CLINIC_INFO.media.heroVideo}
-                className="w-full h-full object-contain bg-black"
-                autoPlay
-                controls
-                playsInline
-                loop
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };
