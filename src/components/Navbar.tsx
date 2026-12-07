@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onChangeLang, onBookClick 
     { href: '#about', label: isAr ? 'الدكتور' : isEn ? 'The Doctor' : 'Le Docteur' },
     { href: '#services', label: isAr ? 'العلاجات' : isEn ? 'Treatments' : 'Traitements' },
     { href: '#cases', label: isAr ? 'قبل وبعد' : isEn ? 'Before & After' : 'Avant-après' },
-    { href: '#video-tour', label: isAr ? 'جولة بالعيادة' : isEn ? 'Clinic Video' : 'Vidéo du cabinet' },
+    { href: '#clinic-video', label: isAr ? 'جولة بالعيادة' : isEn ? 'Clinic Video' : 'Vidéo du cabinet' },
     { href: '#location', label: isAr ? 'الموقع' : isEn ? 'Location' : 'Accès' },
   ];
 

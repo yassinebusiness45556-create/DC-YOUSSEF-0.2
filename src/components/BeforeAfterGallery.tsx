@@ -28,6 +28,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
     { id: 'veneers', labelAr: 'هوليوود سمايل', labelFr: 'Hollywood Smile', labelEn: 'Hollywood Smile' },
     { id: 'cleaning', labelAr: 'تنظيف وتلميع', labelFr: 'Détartrage & soins', labelEn: 'Cleaning & Care' },
     { id: 'prothesis', labelAr: 'تعويضات وزراعة', labelFr: 'Prothèses', labelEn: 'Prosthetics' },
+    { id: 'pedodontics', labelAr: 'طب أسنان الأطفال', labelFr: 'Pédodontie', labelEn: 'Pediatric Dentistry' },
   ];
 
   const filteredCases =
@@ -99,7 +100,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({
         </div>
 
         {/* Cases Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCases.map((item) => (
             <div
               key={item.id}

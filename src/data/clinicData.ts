@@ -134,6 +134,46 @@ export const SERVICES_DATA: TreatmentService[] = [
       'Teeth alignment and bite correction using modern orthodontics or discreet clear aligners for a balanced, harmonious smile.',
     iconName: 'Activity',
   },
+  {
+    id: 'caries-care',
+    titleAr: 'علاج تسوس الأسنان',
+    titleFr: 'Soins des caries',
+    titleEn: 'Cavity & Caries Treatment',
+    descriptionAr:
+      'علاج تسوس الأسنان وترميمها بحشوات تجميلية متينة للحفاظ على بنية السن الطبيعي ومظهره.',
+    descriptionFr:
+      'Traitement conservateur des caries et restaurations esthétiques en composite pour préserver la dent naturelle.',
+    descriptionEn:
+      'Conservative caries treatment and tooth-colored composite restorations to preserve natural tooth structure.',
+    iconName: 'CheckCircle2',
+  },
+  {
+    id: 'periodontal-debridement',
+    titleAr: 'تنظيف ما تحت اللثة وعلاج أمراض اللثة',
+    titleFr: 'Débridement sous-gingival et assainissement parodontal',
+    titleEn: 'Subgingival Debridement & Periodontal Care',
+    descriptionAr:
+      'تنظيف عميق لما تحت اللثة لإزالة الجير والبكتيريا، تهدئة الالتهابات وحماية الأنسجة الداعمة للأسنان.',
+    descriptionFr:
+      'Nettoyage en profondeur sous les gencives pour éliminer le tartre et les bactéries, apaiser l’inflammation et préserver le soutien des dents.',
+    descriptionEn:
+      'Deep subgingival cleaning to remove tartar and bacteria, calm gum inflammation, and protect tooth-supporting tissues.',
+    iconName: 'ShieldCheck',
+  },
+  {
+    id: 'pedodontics',
+    titleAr: 'طب أسنان الأطفال',
+    titleFr: 'Pédodontie',
+    titleEn: 'Pediatric Dentistry',
+    descriptionAr:
+      'رعاية لطيفة ومخصصة لأسنان الأطفال تشمل الوقاية، متابعة نمو الأسنان وعلاج الأسنان اللبنية في جو هادئ ومطمئن.',
+    descriptionFr:
+      'Soins dentaires doux et adaptés aux enfants : prévention, suivi de la croissance dentaire et traitement des dents de lait en toute sérénité.',
+    descriptionEn:
+      'Gentle dental care tailored for children, covering prevention, dental growth monitoring, and comfortable primary tooth care.',
+    iconName: 'Smile',
+    imageSrc: './assets/aistudio/______________________________________________________Horizonsmile__Centredentaire__marrakech_eb2ad862.jpg',
+  },
 ];
 
 export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
@@ -206,6 +246,24 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
       'Restauration fonctionnelle et esthétique de l’arcade supérieure par prothèse fixe confortable et naturelle.',
     descriptionEn:
       'Functional and aesthetic upper arch restoration with comfortable fixed prosthetics for confident smiling.',
+  },
+  {
+    id: 'case-pedodontics',
+    treatmentType: 'pedodontics',
+    imageSrc:
+      './assets/aistudio/______________________________________________________Horizonsmile__Centredentaire__marrakech_eb2ad862.jpg',
+    titleAr: 'طب أسنان الأطفال — إزالة التصبغات وتنظيف الأسنان اللبنية',
+    titleFr: 'Pédodontie — Nettoyage et soin des dents de lait',
+    titleEn: 'Pediatric Dentistry — Gentle Stain Removal & Cleaning',
+    categoryAr: 'طب أسنان الأطفال',
+    categoryFr: 'Pédodontie',
+    categoryEn: 'Pediatric Dentistry',
+    descriptionAr:
+      'إزالة لطيفة للتصبغات السطحية وتنظيف شامل لأسنان الطفل لاستعادة بريقها الطبيعي في جو هادئ ومطمئن.',
+    descriptionFr:
+      'Élimination douce des colorations superficielles et nettoyage complet des dents de l’enfant pour retrouver un sourire sain et lumineux.',
+    descriptionEn:
+      'Gentle removal of superficial stains and thorough cleaning of primary teeth to restore a bright, healthy smile in a calm setting.',
   },
 ];
 

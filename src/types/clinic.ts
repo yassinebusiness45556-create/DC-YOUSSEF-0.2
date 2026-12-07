@@ -1,6 +1,6 @@
 export type Language = 'ar' | 'fr' | 'en';
 
-export type TreatmentCategory = 'whitening' | 'veneers' | 'cleaning' | 'prothesis';
+export type TreatmentCategory = 'whitening' | 'veneers' | 'cleaning' | 'prothesis' | 'pedodontics';
 
 export interface TreatmentService {
   id: string;
@@ -12,6 +12,7 @@ export interface TreatmentService {
   descriptionEn: string;
   iconName: 'Sparkles' | 'Smile' | 'ShieldCheck' | 'HeartPulse' | 'Activity' | 'CheckCircle2';
   featured?: boolean;
+  imageSrc?: string;
 }
 
 export interface BeforeAfterCase {

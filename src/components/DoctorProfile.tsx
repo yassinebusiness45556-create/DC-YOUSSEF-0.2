@@ -163,7 +163,10 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
         <div className="grid lg:grid-cols-12 gap-10 items-stretch">
           {/* Left Column: Clinic Video (horizontal inline, vertical when enlarged) & Quick Facts */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col shadow-sm">
+            <div
+              id="clinic-video"
+              className="scroll-mt-24 relative rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col shadow-sm"
+            >
               <div
                 onClick={openExpandedVideo}
                 className="relative aspect-video w-full bg-[#002B30] overflow-hidden cursor-pointer group"
