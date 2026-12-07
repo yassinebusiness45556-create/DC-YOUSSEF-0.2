@@ -49,6 +49,7 @@ export const CLINIC_INFO = {
     surgeryAction: asset('5_ab0769aa_ab0769aa.jpg'),
     clinicVideo: asset('WhatsApp_Video_2026-12-06_at_15.47.39_d19db0e0_d19db0e0.mp4'),
     heroVideo: './assets/aistudio/IMG_3474_f2cb5770.MP4',
+    sterilizationRoom: './assets/aistudio/WhatsApp_Image_2026-12-07_at_17.52.26_143c4138.jpeg',
   },
 };
 

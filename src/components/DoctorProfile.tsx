@@ -11,6 +11,7 @@ import {
   Volume2,
   VolumeX,
   Maximize2,
+  ZoomIn,
   X,
 } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
@@ -30,6 +31,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isSterilizationZoomed, setIsSterilizationZoomed] = useState(false);
 
   const commitments = [
     {
@@ -128,15 +130,16 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
   };
 
   useEffect(() => {
-    if (!isExpanded) return;
+    if (!isExpanded && !isSterilizationZoomed) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        closeExpandedVideo();
+        if (isExpanded) closeExpandedVideo();
+        if (isSterilizationZoomed) setIsSterilizationZoomed(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isExpanded]);
+  }, [isExpanded, isSterilizationZoomed]);
 
   return (
     <section id="about" className="py-16 lg:py-20 bg-white border-y border-slate-200/80">
@@ -311,6 +314,59 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
               })}
             </div>
 
+            {/* Sterilization Room Showcase */}
+            <div
+              onClick={() => setIsSterilizationZoomed(true)}
+              className="p-3.5 sm:p-4 rounded-xl bg-slate-50 hover:bg-teal-50/40 border border-slate-200/80 transition-colors flex flex-col sm:flex-row items-center gap-4 cursor-pointer group"
+            >
+              <div className="relative w-full sm:w-32 aspect-[4/3] sm:aspect-square rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0">
+                <img
+                  src={CLINIC_INFO.media.sterilizationRoom}
+                  alt={
+                    isAr
+                      ? 'غرفة التعقيم الطبي في مركز ابتسامة الأفق مراكش'
+                      : isEn
+                      ? 'Dedicated sterilization room with autoclave at Horizon Smile Marrakech'
+                      : 'Salle de stérilisation dédiée avec autoclave au Centre Horizon Smile Marrakech'
+                  }
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+                <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-slate-800 flex items-center justify-center shadow-xs group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-700">
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {isAr
+                      ? 'غرفة التعقيم المستقلة'
+                      : isEn
+                      ? 'Dedicated Sterilization Room'
+                      : 'Salle de stérilisation dédiée'}
+                  </span>
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm">
+                  {isAr
+                    ? 'أوتوكلاف طبي وتغليف معقم للأدوات'
+                    : isEn
+                    ? 'Medical Autoclave & Sealed Sterile Pouches'
+                    : 'Autoclave médical et conditionnement stérile'}
+                </h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {isAr
+                    ? 'فضاء مخصص لتنظيف وتعقيم وتغليف جميع الأدوات الطبية في أكياس معقمة قبل كل فحص وعلاج.'
+                    : isEn
+                    ? 'A dedicated space for cleaning, autoclave sterilization, and individual pouch sealing of instruments prior to every consultation.'
+                    : 'Un espace dédié au nettoyage, à la stérilisation par autoclave et au conditionnement sous sachets scellés des instruments avant chaque soin.'}
+                </p>
+              </div>
+            </div>
+
             <div className="p-5 rounded-xl bg-teal-900 text-white flex items-center gap-4">
               <div className="w-11 h-11 rounded-full bg-teal-800 flex items-center justify-center text-teal-300 shrink-0 font-serif text-2xl font-bold">
                 “
@@ -367,6 +423,68 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ lang }) => {
                 controls
                 playsInline
                 loop
+              />
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Sterilization Room Lightbox Modal */}
+      {isSterilizationZoomed && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setIsSterilizationZoomed(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={
+            isAr
+              ? 'صورة غرفة التعقيم الطبي'
+              : isEn
+              ? 'Sterilization Room Photo'
+              : 'Photo de la salle de stérilisation'
+          }
+        >
+          <div
+            className="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-bold text-teal-700 block">
+                  {isAr
+                    ? 'غرفة التعقيم المستقلة'
+                    : isEn
+                    ? 'Dedicated Sterilization Room'
+                    : 'Salle de stérilisation dédiée'}
+                </span>
+                <h3 className="text-base font-bold text-slate-900">
+                  {isAr
+                    ? 'أوتوكلاف طبي وتغليف معقم للأدوات'
+                    : isEn
+                    ? 'Medical Autoclave & Sealed Sterile Pouches'
+                    : 'Autoclave médical et conditionnement stérile'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSterilizationZoomed(false)}
+                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+                aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="bg-slate-950 flex items-center justify-center max-h-[75vh] overflow-hidden">
+              <img
+                src={CLINIC_INFO.media.sterilizationRoom}
+                alt={
+                  isAr
+                    ? 'غرفة التعقيم الطبي في مركز ابتسامة الأفق مراكش'
+                    : isEn
+                    ? 'Dedicated sterilization room at Horizon Smile Marrakech'
+                    : 'Salle de stérilisation dédiée au Centre Horizon Smile Marrakech'
+                }
+                className="w-full max-h-[75vh] object-contain"
               />
             </div>
           </div>
