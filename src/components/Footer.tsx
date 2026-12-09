@@ -178,6 +178,21 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
+
+        <p
+          dir="ltr"
+          className="mt-4 pt-3 border-t border-slate-800/60 text-center text-[11px] text-slate-500"
+        >
+          Made with ❤️ by{' '}
+          <a
+            href="https://wa.me/212715087153"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-slate-400 hover:text-teal-400 underline underline-offset-2 transition-colors"
+          >
+            YZ
+          </a>
+        </p>
       </div>
     </footer>
   );
