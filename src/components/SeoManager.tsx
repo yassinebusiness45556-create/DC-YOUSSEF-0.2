@@ -87,7 +87,7 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ lang }) => {
       }
     };
 
-    const ogImageUrl = toAbsoluteUrl(CLINIC_INFO.media.doctorPortrait);
+    const ogImageUrl = toAbsoluteUrl(CLINIC_INFO.media.surgeryAction);
     const logoUrl = toAbsoluteUrl(CLINIC_INFO.media.logo);
     const videoUrl = toAbsoluteUrl(CLINIC_INFO.media.clinicVideo);
 
@@ -122,7 +122,7 @@ export const SeoManager: React.FC<SeoManagerProps> = ({ lang }) => {
           description: meta.description,
           url: baseUrl,
           logo: logoUrl,
-          image: [ogImageUrl, toAbsoluteUrl(CLINIC_INFO.media.surgeryAction)],
+          image: [ogImageUrl, toAbsoluteUrl(CLINIC_INFO.media.doctorPortrait)],
           telephone: '+212660132263',
           contactPoint: [
             {
